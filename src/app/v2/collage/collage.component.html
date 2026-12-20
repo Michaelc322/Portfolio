@@ -2,10 +2,9 @@
   <div class="scene">
     @for (k of order; track k; let i = $index) {
       @let it = items[k];
-      <div class="obj" [class]="'obj obj-' + k" data-cursor="drag"
+      <div class="obj" [class]="'obj obj-' + k"
            [style.left.%]="it.x" [style.top.%]="it.y"
-           [style.--rot]="it.rot + 'deg'" [style.--d]="it.depth" [style.animation-delay.ms]="it.delay"
-           (pointerdown)="grab($event)">
+           [style.--rot]="it.rot + 'deg'" [style.--d]="it.depth" [style.animation-delay.ms]="it.delay">
         <div class="inner">
           @switch (k) {
             @case ('campus') {

@@ -11,18 +11,19 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid currentColor; outli
 
 /* nav */
 .nav {
+  /* A solid colour on the fixed header itself: iOS Safari uses it to tint the
+     status-bar area, so content never shows through above the nav. */
+  --nav-bg: var(--bg);
   position: fixed; inset: 0 0 auto; z-index: 60; display: flex; justify-content: space-between; align-items: center;
-  padding: 22px clamp(20px, 3.5vw, 48px); mix-blend-mode: normal; transition: color .6s var(--ease-out);
-  animation: navIn 1.2s 1.4s var(--ease-out) both;
+  padding: calc(18px + env(safe-area-inset-top)) max(clamp(20px, 3.5vw, 48px), env(safe-area-inset-right)) 18px max(clamp(20px, 3.5vw, 48px), env(safe-area-inset-left));
+  background-color: var(--nav-bg); transition: color .6s var(--ease-out), background-color .6s var(--ease-out);
 }
-.nav::before {
-  content: ''; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg) 95%, transparent); transition: background-color .6s;
-  mask-image: linear-gradient(#000 60%, transparent); -webkit-mask-image: linear-gradient(#000 60%, transparent);
+/* soft fade under the bar */
+.nav::after {
+  content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 22px; pointer-events: none;
+  background: linear-gradient(var(--nav-bg), transparent); transition: background .6s;
 }
-.nav.night { color: var(--night-ink); }
-.nav.night::before { background: color-mix(in srgb, var(--night) 92%, transparent); }
+.nav.night { --nav-bg: var(--night); color: var(--night-ink); }
 .brand { font: 500 14px/1 var(--sans); letter-spacing: -.01em; text-decoration: none; }
 .nav nav { display: flex; gap: 26px; align-items: center; }
 .nav nav a { font: 400 14px/1 var(--sans); text-decoration: none; position: relative; opacity: .7; transition: opacity .3s; }
@@ -36,7 +37,6 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid currentColor; outli
   opacity: 1; padding: 9px 15px; border: 1px solid currentColor; border-radius: 999px;
 }
 .nav nav a.resume::after { display: none; }
-@keyframes navIn { from { opacity: 0; transform: translateY(-12px); } }
 
 /* shared heads */
 .eyebrow { font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }

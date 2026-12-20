@@ -12,7 +12,7 @@ interface Item {
 
 /**
  * Hero: a loose pile of personal things around my name. Everything sits on
- * a different depth plane, drifts with the mouse, and can be picked up and moved.
+ * a different depth plane, and drifts with the mouse.
  */
 @Component({
   selector: 'app-collage',
@@ -37,7 +37,6 @@ export class CollageComponent implements OnInit, OnDestroy {
   readonly order = ['campus', 'archway', 'bib', 'cd', 'app', 'ticket'];
 
   private cleanup: (() => void)[] = [];
-  private z = 10;
 
   ngOnInit() {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -71,31 +70,6 @@ export class CollageComponent implements OnInit, OnDestroy {
       onScroll();
       this.cleanup.push(() => removeEventListener('scroll', onScroll));
     });
-  }
-
-  /** Pick an item up and move it around. */
-  grab(ev: PointerEvent) {
-    const el = ev.currentTarget as HTMLElement;
-    if (ev.button !== 0) return;
-    el.setPointerCapture(ev.pointerId);
-    el.style.zIndex = String(++this.z);
-    el.classList.add('held');
-    const sx = ev.clientX, sy = ev.clientY;
-    const ox = parseFloat(el.style.getPropertyValue('--dx') || '0');
-    const oy = parseFloat(el.style.getPropertyValue('--dy') || '0');
-    const move = (e: PointerEvent) => {
-      el.style.setProperty('--dx', `${ox + e.clientX - sx}px`);
-      el.style.setProperty('--dy', `${oy + e.clientY - sy}px`);
-    };
-    const up = () => {
-      el.classList.remove('held');
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerup', up);
-      el.removeEventListener('pointercancel', up);
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
   }
 
   ngOnDestroy() { this.cleanup.forEach(f => f()); }

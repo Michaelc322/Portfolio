@@ -5,6 +5,8 @@
     padding: 0;
 }
 html { scroll-behavior: smooth; }
+/* v2: match the page colour behind iOS bars and overscroll bounce */
+html:has(app-home), html:has(app-home) body { background-color: #f2eee6; }
 
 /* v1 (original design) keeps its font everywhere inside it */
 app-main, app-main * {
