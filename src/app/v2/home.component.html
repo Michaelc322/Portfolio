@@ -1,0 +1,50 @@
+<app-cursor />
+
+<header class="nav" [class.night]="night()">
+  <a class="brand" href="#top" (click)="go('top', $event)">Michael Carroll</a>
+  <nav aria-label="Sections">
+    @for (n of nav; track n.id) {
+      <a [href]="'#' + n.id" (click)="go(n.id, $event)" class="hide-sm">{{ n.label }}</a>
+    }
+    <a class="resume" href="#hi" (click)="go('hi', $event)">Say hi</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- 1. Collage hero -->
+  <app-collage />
+
+  <!-- 2. Chapters (incl. Thriftly) -->
+  <section id="story">
+    <app-chapters />
+  </section>
+
+  <!-- 3b. Work, the short list -->
+  <section id="work">
+    <app-experience />
+  </section>
+
+  <!-- 4. Music -->
+  <section id="music" data-night>
+    <app-music />
+  </section>
+
+  <!-- 5. Social -->
+  <section id="lately" class="lately">
+    <header class="head" reveal>
+      <p class="eyebrow">Lately</p>
+      <h2>Bits from <em>around the internet.</em></h2>
+    </header>
+    <app-social-feed />
+  </section>
+
+  <!-- 6. Contact -->
+  <section id="hi">
+    <app-contact />
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© {{ year }} Michael Carroll</span>
+  <span>{{ profile.location }} · {{ localTime() }}</span>
+</footer>

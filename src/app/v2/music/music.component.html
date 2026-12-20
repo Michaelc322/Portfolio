@@ -1,0 +1,56 @@
+<div class="room">
+  <div class="glow" aria-hidden="true" [style.background-image]="current() ? 'url(' + current()!.cover + ')' : null"></div>
+
+  <header class="head" reveal>
+    <p class="eyebrow">On repeat</p>
+    <h2>What I've been <em>listening to.</em></h2>
+  </header>
+
+  @if (tracks.length) {
+    <div class="flow" role="listbox" aria-label="Songs" tabindex="0" data-cursor="pick" (click)="onFlowClick($event)">
+      @for (t of tracks; track t.spotifyId; let i = $index) {
+        <button class="case" role="option" [attr.data-i]="i" [attr.aria-selected]="i === selected()"
+                [class.on]="i === selected()" [class.spinning]="i === selected() && playing()"
+                [style.transform]="place(i)" [style.z-index]="100 - (i - selected()) * (i - selected())"
+                (click)="pick(i)" [attr.data-cursor]="i === selected() ? (playing() ? 'pause' : 'play') : 'open'"
+                [attr.aria-label]="t.title + ' by ' + t.artist">
+          <span class="box">
+            <span class="face back"></span>
+            <span class="face spine"><b>{{ t.title }}</b></span>
+            <span class="face edge-r"></span>
+            <span class="face edge-t"></span>
+            <span class="face edge-b"></span>
+            <span class="face tray">
+              <span class="disc" [style.--art]="'url(' + t.cover + ')'"><i></i></span>
+            </span>
+            <span class="face lid">
+              <img [src]="t.cover" [alt]="''" loading="lazy" draggable="false" />
+              <span class="gloss"></span>
+            </span>
+          </span>
+          <span class="floor" aria-hidden="true"></span>
+        </button>
+      }
+    </div>
+
+    <div class="now">
+      <div class="np-text">
+        <span class="np-label">{{ playing() ? 'Now playing' : 'Selected' }}</span>
+        <strong>{{ current()?.title }}</strong>
+        <span>{{ current()?.artist }}</span>
+      </div>
+      <div class="ctrls">
+        <button (click)="prev()" aria-label="Previous song">←</button>
+        <button (click)="next()" aria-label="Next song">→</button>
+      </div>
+    </div>
+
+    <div class="player">
+      <div #player></div>
+      @if (fallback() && fallbackSrc()) {
+        <iframe [src]="fallbackSrc()" height="152" loading="lazy" title="Spotify player"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      }
+    </div>
+  }
+</div>

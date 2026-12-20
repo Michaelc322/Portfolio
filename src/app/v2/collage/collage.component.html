@@ -1,0 +1,59 @@
+<section class="stage" aria-label="Intro">
+  <div class="scene">
+    @for (k of order; track k; let i = $index) {
+      @let it = items[k];
+      <div class="obj" [class]="'obj obj-' + k" data-cursor="drag"
+           [style.left.%]="it.x" [style.top.%]="it.y"
+           [style.--rot]="it.rot + 'deg'" [style.--d]="it.depth" [style.animation-delay.ms]="it.delay"
+           (pointerdown)="grab($event)">
+        <div class="inner">
+          @switch (k) {
+            @case ('campus') {
+              <figure class="polaroid">
+                <img [src]="profile.photos.campus" alt="Michael on FSU's campus" draggable="false" />
+                <figcaption>tally, may '26</figcaption>
+              </figure>
+            }
+            @case ('archway') {
+              <figure class="polaroid">
+                <img [src]="profile.photos.archway" alt="Michael by a campus archway in a suit" draggable="false" />
+                <figcaption>graduation week</figcaption>
+              </figure>
+            }
+            @case ('bib') {
+              <div class="bib">
+                <i></i><i></i><i></i><i></i>
+                <span class="bib-top">half marathon</span>
+                <span class="bib-num">13.1</span>
+                <span class="bib-name">MICHAEL</span>
+              </div>
+            }
+            @case ('cd') {
+              <div class="cd" [style.--art]="'url(' + disc + ')'"><span></span></div>
+            }
+            @case ('app') {
+              <div class="app"><img src="assets/v2/thriftly-app-icon.png" alt="Thriftly" draggable="false" /><span>Thriftly</span></div>
+            }
+            @case ('ticket') {
+              <div class="ticket">
+                <div class="t-main">
+                  <span class="t-lbl">from</span><b>MCO</b>
+                  <span class="t-arrow">→</span>
+                  <span class="t-lbl">to</span><b>ATL</b>
+                </div>
+                <div class="t-stub"><span>2026</span><span>one way</span></div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <div class="title">
+      <p class="hey">hey, I'm</p>
+      <h1>Michael Carroll</h1>
+      <p class="sub">software engineer in Atlanta. <em>I build things for the internet.</em></p>
+    </div>
+  </div>
+  <p class="hint"><span></span>scroll</p>
+</section>

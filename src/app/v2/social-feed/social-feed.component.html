@@ -1,0 +1,53 @@
+<div class="feed">
+  <div class="bar" reveal>
+    <div class="me">
+      <img [src]="profile.photos.archway" alt="" />
+      <span>&#64;michaelcarroll-dev</span>
+    </div>
+    <div class="filters" role="tablist" aria-label="Filter posts">
+      <button role="tab" [attr.aria-selected]="filter() === 'all'" [class.on]="filter() === 'all'" (click)="filter.set('all')">All</button>
+      @for (p of platforms(); track p) {
+        <button role="tab" [attr.aria-selected]="filter() === p" [class.on]="filter() === p" (click)="filter.set(p)">{{ meta[p].label }}</button>
+      }
+    </div>
+    <div class="follow">
+      @for (l of links; track l.url) {
+        <a [href]="l.url" target="_blank" rel="noopener noreferrer"><i [class]="l.icon"></i><span class="sr">{{ l.label }}</span></a>
+      }
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (post of visible(); track post.url; let i = $index) {
+      <article class="post" reveal [revealDelay]="(i % 3) * 100">
+        @if (post.platform === 'photo') {
+          <button class="photo" (click)="lightbox.set(post)" data-cursor="view" [attr.aria-label]="'Open photo: ' + (post.alt || post.caption)">
+            <img [src]="post.url" [alt]="post.alt || ''" loading="lazy" />
+          </button>
+        } @else if (post.embed) {
+          <div class="frame" [style.aspect-ratio]="post.aspect" [style.height.px]="post.aspect ? null : post.frameHeight">
+            <iframe [src]="post.embed" loading="lazy" [title]="meta[post.platform].label + ' post'"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        } @else {
+          <a class="fallback" [href]="post.href" target="_blank" rel="noopener noreferrer">View on {{ meta[post.platform].label }}</a>
+        }
+        <div class="cap">
+          <span class="plat">{{ meta[post.platform].label }}@if (post.date) { · {{ post.date }} }</span>
+          @if (post.caption) { <p>{{ post.caption }}</p> }
+        </div>
+      </article>
+    }
+  </div>
+</div>
+
+@if (lightbox(); as photo) {
+  <div class="lightbox" (click)="lightbox.set(null)" role="dialog" aria-modal="true" aria-label="Photo">
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="photo.url" [alt]="photo.alt || ''" />
+      @if (photo.caption) { <figcaption>{{ photo.caption }}</figcaption> }
+    </figure>
+    <button class="close" (click)="lightbox.set(null)" aria-label="Close" data-cursor="close">Close</button>
+  </div>
+}

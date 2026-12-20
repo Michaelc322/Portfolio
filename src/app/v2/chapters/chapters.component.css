@@ -1,0 +1,68 @@
+:host { display: block; }
+.stack { position: relative; }
+.card { position: sticky; top: 0; height: 100svh; perspective: 1400px; }
+.inner {
+  height: 100%; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center;
+  padding: 90px clamp(20px, 3.5vw, 48px) 50px; background: var(--bg); transform-origin: 50% 0%;
+  border-top: 1px solid var(--rule); will-change: transform;
+}
+
+.text { grid-column: 1 / 6; }
+.meta { display: flex; gap: 18px; font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.meta span:first-child { color: var(--ink); }
+.text h3 { font: 400 clamp(44px, 6vw, 96px)/.95 var(--sans); letter-spacing: -.05em; margin-top: 28px; }
+.body { font: 400 clamp(17px, 1.35vw, 20px)/1.6 var(--sans); color: var(--ink-2); max-width: 42ch; margin-top: 26px; }
+
+.art { grid-column: 7 / 13; display: flex; justify-content: center; align-items: center; height: 100%; max-height: 74vh; }
+.photo { height: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; max-width: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.6s var(--ease-out); }
+.card:hover .photo img { transform: scale(1.03); }
+.glyph {
+  font: 200 clamp(120px, 22vw, 360px)/.8 var(--sans); letter-spacing: -.08em; color: transparent;
+  -webkit-text-stroke: 1px var(--ink); opacity: .9;
+}
+
+/* Thriftly */
+.card.thriftly .inner {
+  --thr: #e0323f; background: var(--night); color: var(--night-ink); border-color: transparent;
+  background-image: radial-gradient(70% 90% at 100% 50%, rgba(224, 50, 63, .16), transparent 70%);
+}
+.thriftly .meta { color: rgba(239,232,220,.5); }
+.thriftly .meta span:first-child { color: var(--night-ink); }
+.line { margin-top: 26px; font: 400 clamp(22px, 2vw, 30px)/1 var(--serif); color: var(--thr); }
+.line em { font-style: italic; }
+.t-name { font-weight: 600 !important; font-size: clamp(72px, 10vw, 170px) !important; letter-spacing: -.07em !important; margin-top: 12px !important; line-height: .85 !important; }
+.thriftly .body { color: rgba(239,232,220,.72); }
+.stats { display: flex; gap: 48px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(239,232,220,.14); }
+.stats strong { display: block; font: 500 clamp(40px, 4vw, 60px)/.9 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.stats small { font-size: .5em; color: var(--thr); margin-left: 2px; }
+.stats span { display: block; font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(239,232,220,.5); margin-top: 10px; }
+.visit {
+  display: inline-flex; gap: 14px; align-items: center; margin-top: 34px; text-decoration: none; font: 400 15px/1 var(--sans);
+  padding: 15px 22px; border-radius: 999px; border: 1px solid rgba(239,232,220,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: background .4s, color .4s;
+}
+.visit span { transition: transform .5s var(--ease-out); }
+.visit:hover { background: var(--thr); border-color: var(--thr); color: #fff; }
+.visit:hover span { transform: translateX(6px); }
+.shot { position: relative; grid-column: 7 / 13; height: auto; display: block; margin-right: calc(-1 * clamp(20px, 3.5vw, 48px)); perspective: 1200px; }
+.shot img {
+  display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top left; border-radius: 6px 0 0 6px;
+  box-shadow: 0 50px 90px -40px rgba(0,0,0,.8); transform: rotateY(-10deg) rotateX(3deg); transform-origin: right center;
+  transition: transform 1.2s var(--ease-out);
+}
+.shot:hover img { transform: none; }
+.live {
+  position: absolute; top: -16px; left: 22px; z-index: 2; background: var(--thr); color: #fff; border-radius: 999px;
+  font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 9px 13px;
+}
+
+@media (max-width: 900px) {
+  .card { height: auto; min-height: 100svh; position: relative; }
+  .inner { grid-template-columns: 1fr; row-gap: 40px; align-content: center; padding-top: 110px; padding-bottom: 80px; }
+  .text, .art, .shot { grid-column: 1; }
+  .art { height: auto; max-height: none; }
+  .photo { height: auto; width: min(100%, 420px); }
+  .shot { margin-right: 0; }
+  .shot img { border-radius: 6px; transform: none; }
+}

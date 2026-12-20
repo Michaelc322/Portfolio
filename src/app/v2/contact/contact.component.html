@@ -1,0 +1,83 @@
+<div class="wrap">
+  <div class="intro">
+    <p class="eyebrow" reveal>Say hi</p>
+    <h2 reveal>Thanks for scrolling<br /><em>all the way down.</em></h2>
+    <p class="lede" reveal>
+      Hiring, collaborating, or need a website that doesn't look like everyone else's?
+    </p>
+  </div>
+
+  <form class="letter" (submit)="send($event)" [class.touched]="touched()" reveal novalidate>
+    <div class="paper">
+      <p class="to"><span>To</span> Michael Carroll <span class="stamp" aria-hidden="true">ATL</span></p>
+
+      <p class="sentence">
+        Hey Michael, I'm
+        <label class="blank" [class.bad]="touched() && name().trim().length < 2">
+          <span class="sr">Your name</span>
+          <input type="text" autocomplete="name" placeholder="your name" [value]="name()"
+                 (input)="name.set(val($event))" [style.width.ch]="w(name(), 'your name')" />
+        </label>
+        and I'm reaching out about
+        <label class="blank pick">
+          <span class="sr">What it's about</span>
+          <select [value]="topic()" (change)="topic.set(val($event))">
+            @for (t of topics; track t) { <option [value]="t" [selected]="t === topic()">{{ t }}</option> }
+          </select>
+        </label>.
+        @if (isProject()) {
+          <span class="fade">Ideally
+            <label class="blank pick">
+              <span class="sr">Timeline</span>
+              <select [value]="timeline()" (change)="timeline.set(val($event))">
+                @for (t of timelines; track t) { <option [value]="t" [selected]="t === timeline()">{{ t }}</option> }
+              </select>
+            </label>.
+          </span>
+        }
+        You can reach me at
+        <label class="blank" [class.bad]="touched() && !emailOk()">
+          <span class="sr">Your email</span>
+          <input type="email" autocomplete="email" placeholder="you@email.com" [value]="email()"
+                 (input)="email.set(val($event))" [style.width.ch]="w(email(), 'you@email.com')" />
+        </label>.
+      </p>
+
+      <label class="hp" aria-hidden="true">
+        Leave this empty
+        <input type="text" tabindex="-1" autocomplete="off" [value]="website()" (input)="website.set(val($event))" />
+      </label>
+
+      <label class="extra">
+        <span>P.S. (optional)</span>
+        <textarea rows="2" placeholder="Links, ideas, anything else…" [value]="extra()" (input)="extra.set(val($event))"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="send" [class.ready]="ready()" [disabled]="status() === 'sending' || status() === 'sent'"
+                magnetic data-cursor="send">
+          <span>@switch (status()) {
+            @case ('sending') { Sending… }
+            @case ('sent') { Sent ✓ }
+            @default { Send it }
+          }</span><i aria-hidden="true">→</i>
+        </button>
+        <p class="note" aria-live="polite">
+          @switch (status()) {
+            @case ('sent') { Got it. I'll write back soon. }
+            @case ('error') { That didn't go through. <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a> works too. }
+            @default {
+              @if (touched() && !ready()) { Just need your name and an email to reply to. }
+              @else { Goes straight to my inbox. }
+            }
+          }
+        </p>
+      </div>
+    </div>
+  </form>
+
+  <div class="elsewhere" reveal>
+    <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a [href]="profile.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</div>

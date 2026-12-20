@@ -1,0 +1,42 @@
+<div class="stack">
+  @for (card of cards; track $index; let i = $index) {
+    <section class="card" #card [class.thriftly]="card.kind === 'thriftly'" [attr.data-night]="card.kind === 'thriftly' ? '' : null">
+      <div class="inner">
+        @if (card.kind === 'chapter') {
+          @let c = card.c;
+          <div class="text">
+            <p class="meta"><span>{{ '0' + (i + 1) }}</span><span>{{ c.place }}</span><span>{{ c.when }}</span></p>
+            <h3>{{ c.title }}</h3>
+            <p class="body">{{ c.body }}</p>
+          </div>
+          <div class="art">
+            @if (c.photo) {
+              <figure class="photo">
+                <img [src]="c.photo" [alt]="c.photoAlt || ''" loading="lazy" />
+              </figure>
+            } @else {
+              <div class="glyph" aria-hidden="true">{{ c.glyph }}</div>
+            }
+          </div>
+        } @else {
+          <div class="text">
+            <p class="meta"><span>{{ '0' + (i + 1) }}</span><span>{{ t.name }}</span><span>{{ t.when }}</span></p>
+            <p class="line"><em>{{ t.line }}</em></p>
+            <h3 class="t-name">{{ t.name }}</h3>
+            <p class="body">{{ t.blurb }}</p>
+            <div class="stats" #stats>
+              @for (s of t.stats; track s.label; let j = $index) {
+                <div><strong>{{ counts()[j].toLocaleString() }}<small>{{ s.suffix }}</small></strong><span>{{ s.label }}</span></div>
+              }
+            </div>
+            <a class="visit" [href]="t.live" target="_blank" rel="noopener noreferrer">Visit thriftly.us <span>→</span></a>
+          </div>
+          <a class="art shot" [href]="t.live" target="_blank" rel="noopener noreferrer" data-cursor="visit" aria-label="Open thriftly.us">
+            <span class="live">Live</span>
+            <img [src]="t.image" alt="Thriftly website" loading="lazy" />
+          </a>
+        }
+      </div>
+    </section>
+  }
+</div>
